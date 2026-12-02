@@ -1,12 +1,13 @@
 /**
  * Brand & Grant Questions (Peter): saves each submission to the "Responses" tab.
  *
+ * Runs as a standalone Apps Script project that writes to the sheet below by its ID.
+ *
  * Setup (once):
- * 1. Open "Peter — Brand & Grant Questions (Responses)" in Google Sheets (Drive > Co-living).
- * 2. Extensions > Apps Script. Delete any code there and paste this whole file. Save.
- * 3. Deploy > New deployment > Select type: Web app.
+ * 1. Go to script.new, delete any code there and paste this whole file. Save.
+ * 2. Deploy > New deployment > Select type: Web app.
  *    Execute as: Me. Who has access: Anyone. Deploy, and allow the permissions it asks for.
- * 4. Copy the Web app URL (it ends in /exec) and send it to Claude.
+ * 3. Copy the Web app URL (it ends in /exec) and send it to Claude.
  *
  * After any change to this code: Deploy > Manage deployments > Edit > Version: New version > Deploy.
  * The URL stays the same.
@@ -15,6 +16,7 @@
  * instead of adding a new one.
  */
 
+var SHEET_ID = '1jK1bI3V1MnT24KK3BCT1esdBWJ0dpT89blk7fYuO7ww'; // Peter — Brand & Grant Questions (Responses)
 var SHEET_NAME = 'Responses';
 var MAX_TEXT = 5000;
 var KEYS = ['a1', 'a2', 'markets', 'a3', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6',
@@ -28,7 +30,7 @@ function doPost(e) {
     if (!d || typeof d.id !== 'string' || !/^[A-Za-z0-9_-]{8,64}$/.test(d.id)) {
       return reply_({ ok: false, reason: 'missing id' });
     }
-    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
+    var sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName(SHEET_NAME);
     if (!sheet) return reply_({ ok: false, reason: 'Responses tab not found' });
 
     var a = d.answers || {};
