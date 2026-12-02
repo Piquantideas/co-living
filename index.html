@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Brand & Grant Questions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+/*
+VOICE: calm, courteous consultancy questionnaire; bilingual, unhurried.
+IDEA: a Piquant client brief sheet, the kind handed over after a first meeting.
+PICTURE: the form itself, one column, numbered questions with quiet ruled answer lines.
+COLOUR and TYPE: Piquant warm grey band, white page, salmon for numbers and actions, teal for saved; Playfair caps titles, Montserrat + Noto Sans SC text.
+LAYOUT: warm band header with logo and progress, then three sections, sticky bottom bar with save state, Copy and Submit.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#141414);--ink:light-dark(#1B1B1F,#F2F0EE);--muted:light-dark(#595959,#B8B2AC);
+--warm:#D0CCC8;--soft:light-dark(#F2F0EE,#1E1E1E);--line:light-dark(#D0CCC8,#3A3A3A);
+--salmon:#FB465E;--salmon-t:light-dark(#C24A4F,#FF8A97);--teal:#2EBAB7;--teal-t:light-dark(#1F6F6D,#7FD6D4);
+--sans:'Montserrat','Noto Sans SC',Arial,sans-serif;--serif:'Playfair Display','Noto Sans SC',Georgia,serif;--zh:'Noto Sans SC','Montserrat',sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;padding-bottom:96px}
+.top{background:var(--warm);color:#0E0E0E;padding:clamp(28px,5vw,56px) max(5vw,16px) 32px}
+.wrap{max-width:780px;margin:0 auto}
+.logo{height:56px;width:auto;display:block;margin-bottom:28px}
+h1{font:700 clamp(30px,5vw,44px)/1.08 var(--serif);text-transform:uppercase;letter-spacing:.03em;margin:0;text-wrap:balance}
+.h1zh{font:700 22px/1.4 var(--zh);margin:8px 0 0;color:#3A3A3A}
+.intro{margin:20px 0 0;color:#2A2A2A;max-width:62ch}
+.intro span{display:block;font-family:var(--zh);color:#3A3A3A;margin-top:4px}
+.prog{margin-top:24px;display:flex;align-items:center;gap:14px;font-weight:600;font-size:14px}
+.bar{flex:1;height:6px;background:#FFFFFF80;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:#0E0E0E;width:0;transition:width .3s}
+.tip{background:var(--soft);padding:16px 18px;margin:28px 0 0;font-size:15px;border-left:3px solid var(--teal)}
+.tip span{display:block;font-family:var(--zh);color:var(--muted)}
+section.part{padding:40px max(5vw,16px) 8px}
+.ptag{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--salmon-t);margin:0}
+h2{font:700 28px/1.15 var(--serif);text-transform:uppercase;letter-spacing:.03em;margin:6px 0 0}
+.h2zh{font:700 18px/1.4 var(--zh);color:var(--muted);margin:4px 0 0}
+.q{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 12px;padding:24px 0;border-bottom:1px solid var(--line)}
+.n{font:700 26px/1.1 var(--serif);color:var(--salmon-t)}
+.q label,.q .lab{font-weight:600;font-size:17px;line-height:1.4;display:block}
+.zh{font-family:var(--zh);color:var(--muted);font-size:15px;font-weight:400;display:block;margin-top:2px}
+.hint{font-size:14px;color:var(--muted);margin-top:4px}
+textarea,input[type=text]{width:100%;font:16px/1.5 var(--sans);color:var(--ink);background:var(--soft);border:1px solid transparent;border-bottom:2px solid var(--line);padding:12px 14px;margin-top:12px;border-radius:0}
+textarea{min-height:96px;resize:vertical}
+textarea:focus,input:focus,button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.field{position:relative}
+.mic{position:absolute;right:8px;bottom:8px;width:44px;height:44px;border:0;border-radius:22px;background:var(--bg);color:var(--ink);cursor:pointer;display:none;align-items:center;justify-content:center}
+.hasmic .mic{display:flex}.hasmic textarea{padding-right:60px}
+.mic.on{background:var(--salmon);color:#fff}
+.interim{font-size:14px;color:var(--teal-t);min-height:0;margin-top:4px;font-family:var(--zh)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{min-height:44px;padding:8px 16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px var(--sans);cursor:pointer}
+.chip[aria-pressed=true]{background:#0E0E0E;color:#fff;border-color:#0E0E0E}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:#F2F0EE;color:#0E0E0E}
+.fy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fy small{display:block;font-size:13px;color:var(--muted);margin-top:10px}
+.fy input{margin-top:4px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px max(5vw,16px)}
+.dock .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.status{flex:1;font-size:14px;color:var(--muted)}
+.status b{color:var(--teal-t)}
+.btn{min-height:44px;padding:10px 20px;border:1.5px solid #0E0E0E;background:transparent;color:var(--ink);font:600 15px var(--sans);cursor:pointer}
+:root[data-theme=dark] .btn{border-color:#F2F0EE}
+.btn.go{background:var(--salmon);border-color:var(--salmon);color:#fff}
+.done{display:none;background:var(--soft);padding:24px;margin:32px 0 0;border-top:4px solid var(--teal)}
+.done.show{display:block}
+.copybox{width:100%;min-height:160px;margin-top:12px;display:none}
+.owner{display:none;padding:32px max(5vw,16px);background:var(--soft);border-bottom:1px solid var(--line)}
+.owner.show{display:block}
+.resp{background:var(--bg);padding:20px;margin-top:16px;border-top:3px solid var(--salmon)}
+.resp h3{margin:0;font-size:18px}
+.resp .meta{font-size:14px;color:var(--muted);margin:2px 0 12px}
+.resp dl{margin:0}.resp dt{font-weight:600;font-size:14px;margin-top:12px}.resp dd{margin:2px 0 0;white-space:pre-wrap;font-family:var(--zh)}
+.foot{padding:32px max(5vw,16px);font-size:13px;color:var(--muted)}
+@media(max-width:600px){body{padding-bottom:150px}.q{grid-template-columns:28px minmax(0,1fr)}.n{font-size:22px}.fy{grid-template-columns:1fr}.dock .status{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+<img class="logo" alt="Piquant" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAACQCAYAAAA2oebIAAAjSElEQVR42u19e3ycVbX28+y5JGlaml4hbTLvzCRpabgIFERRTEFEOccbAh/gQQGPIPgd8YjAUTjqUbyheNRP8YIcFC+IVsTjBRG8VY54RCpQoNB0MpmZhJZeaJKWpElm3v18f2TShtLCTDKZTJP9/H75/Zrmvay93/3stfbaa60NODg4HLSg64KyI3j4kiVz/WBwrh8MzmIuFyYZ9n3jB4MazpG7q3x/13PW9nZ3d+8up2Ctra3h4eHhuRocnKtwuCYvW8ham1MwOExyt6SdgUCgN5FIDLlP6Qg8rdHc3HyIhodbCBwjY46ExTJRHsA6CrUAqkGEAAQAWEk5gMOEBkQ+R2gTxI0CnhT4cNBmn9zY3f10KWQ7fMmSBdlQaJkFjjXikSKaITSSmCupFkAVyeAY2bIAhggOgNol8WlQG0E+YYGHjTFPJZPJre6rOwIf1IhGo54BVtHi9SJOJOCRDDzvIgl6qQ9D7nOLAGCrhCdI/s76uK/mkJpH1q9fP1yobLFYbFnA8lTJng5gJYjIvu+ZgGybIDwK6rc2Z37b+XTn4wCsGxGOwAeFpsWw/3oZnQ+hjeT8fQZ36T5YnjzWKkfiUUB3wg+u7ujuSOzv+mX1yxbmwkNvBHAewZNIzpls2WQ1COJvEH9Mf/hniaef7najxBG4EonboGz2QgjvpDHLJoMUBRFG6hH0CwLf6Ein/wIA8Xi8hb7/zwDPJxmZMtms3SLwzoDBzRtTqUfdqHEEnnJ4nndYELgc4LtJLik3OQ5EGElZQj8DsEXg2w05X5UjWz+EH0OBL3R0dTzhRpEjcNnR2toaHhoYuAjCh0jGClkvTgVZKmFCeREi9wH6ZmC46vPtm9u3u1HlCFwWNEUix4HmcyRfW6kEOWgGHQkBT0m8LplO/tT1yPgRcF3wkjDNnvd+gN+mMSsccUtG4oWEzpk3r66+dvbsv+zcuXO36xWngUuKeDy+mNZ+meB5jriTalY/ROjSRDr9sOsRp4FLRd6jaO2dBnzdTCMvQZD7/5kkEi+xwNvm1c1N9PT1PeVGn9PAE1vvet4qgN8nuXS6k3csKSVJQD+AXkI9EvtBWAiGUA2AOgHzSM4maUq5n0wQgoYgfrAj03mTG4WOwOPTvJ53BsEfkJxXSeTdh2ileuxuQB0QH5LB/1LakANSAHoBDKbT6SwAAaDneaFAIFBF8hBlsxHDwHLBvlziiYBWGGOqSiSbCF2bSKc/60ajI3BxmjcafT3AOyjUVdIGEUlYa/+bMPcJOovEq0iGJ0KWkWfqnurds85Zv239c5jA1lp2YGCFb/F6UmcBPIEkJyobrD6UyKRucKPSrYEL3SY6CeBPCM6vNPJK+j2CgfOTqc77e/p6v7ugbu59dkTdNY9qvvE9G3E/NKyevr4/jPcZ27Zt83f09m7p6ev9c7y5+bbd/f1rBNSQbMonQ4xXtbx2Qd3cbTv6+v7mRqfTwC9uNi+NtzBk7yUYrTSzWdJjWdnXZzKZzS+YdBobjwADV4J4B8nQeGQnKVn/fR2ZTEnXnc2e9wqJ14B463g1sqQhEud1pNM/c6PUEfiAiQg2m/u1IU+qNPJaabuBTn+p7ZUmzzsFMJ8hceK42iAM+sJbUl2peyfBp3AmxU/T8PBiZctPYNuCvnnthu7kY46uzoR+AebNmfP/DM1bK9Db7AN6T0c6fd9LXdjT15eqDy+5IxvOEtLLizVdaRgk1DZ33ry7ent7+0rZiJ6+vqcWLFr4Y/l2PsnjxjGR1VrqhHkL5v+4p6fHFRFwBN6LWCTyT8YEPimJFbe1Q9ycLMITu21g23BPb+/vFsydnwLxpmK/LY2ZS6np6GOOWZ1Op0uax7tjx46Bnr7en9fV1T1DYBXJcLH7xLKa09PXe7ejrCMwgNHEe95B8pCKi0yyerLKz12wrcjwwng8vpjCvwE4fDzLI9Is39Xbs2WyHEc9vb1rFxxSt1YGp43NSy5wrbdywfx5f9/R29vuaLsXZsbOXBafNuSSSjOdJfkWvGZ9d/eOYu5b3ti4BL69C8RbJvJdLfgfzY3NTZPVvkRX6l4fOFNSdzGRXSQD8vX5SCQyz9F2hhM47nlngDi30sibd9r8pDPT+cti7lu2rH5h1gRWT9QRJwmGXARkPzaZ7UylUn81xNmSthZKYkmg4eEh8gOOtjOYwJ7nVVP42AvqVFUArLTTQJ8o5p6GhoYaf6jq24ESedElQYbntTREXzOZbd2YSv0VxDsl9RcjG8B/iS+NtzjqzlACh6SzacyJlah9AX0vkcmsL+a+qmDw0yTfaEvYHpIh3+jayR4fHanUbwhdU6QpPY8B/ypH3RlI4IaGhhoLc2UlyiZr+5DLfbnIpcB5BK8o9WQkCSRPi0fiqya73Yl0+utW9rvFmNIgz49Go8sdfWcYgcOBwBuM4bEVqX3JnySffnpjER7nCMEvTNY3JBkg7L+UxW9nzDVW6iiUxCTnGItLHX1nFoEJsSI/uqRhQrcUdZPvf5KT6EUf0XR4Q1NT0xGT3f7Ozs4tRvbDKrAxIxYCzo8fGl/sCDxDEG+IH0lgVYWufR88Np3+WxH5yqcQPH+y20KyRln/7eXoh0QmcyeEXxehhetNld7kCDxDIPpn0bC6MoUzP1oN+IVc2gYEAV43oUyf4vC2ow89tLYM77GA/ZS1drjwb6rzZnIsw4whcGtra5jkmytRNiu7y1QFCw4R3BSJrQJwSjksibypuqy/uvrl5eiLjkzmAUPcU4gWzrf/FfF4vMkReJoj29/fCqi1Is1n8aGNGzd2Fq6mdPnYcjZlkNEA5oyyGSPA1wtdC5OcDWtPdQSe5sgBp0wk8X1yCaLf5svWFOJ5bgFxevknIq1auXJlqEzf6o+AHi94LWxxuiPwdG+keHKFep9ljbm/YLLn7FtIzi6zjADQ2rd1a6Qc70un04MW+Gmh6hrAcfF4fK4j8PRd/84GcUxFCidsCQQChZZRNQT+cYpM/VqfLFsfBo2520q5l+4+AUQjc2x2BJ6mGBwcjEKor8zgDSUSiURB5wNFDzusUdCUBaGYMhL4ucHBx1FgYAfJAGlf5gg8TUFrmyp2+whYX+j6N1BdfQyNmTt1xgKOKte7Nm/ePEDyIRSeBHKEI/A0hSyWVXD3txexkX38FG+ke62treHyvQ5FFBVQiyPwdNXABrFKlc0KmSK8Sa1T6G0DiMXDw8NlswAs8GShywWCjTM1oGP6N9risEr1QEO5Zwq5duXKlSEQjVNoPoPAPA4Pzynja9OSCi1iVxePx+c4Ak9DBSygrkIJnDNAQWVznnvuuWpIi6e43nxYZNk0sDGmh0BfQQUIoFozZByBpxva2toCpGorM4CDOT8QKOhIk2xvbw3IOVN8YkQgV2QhugkSeJDkzgIDOqrFwWpH4GmGVCoVBFChCQwaDuVyucK+Um21pOCUDxZrQ+V618LBwayAwQInw6AJBEKOwNMMvu9zOrTRBE0IZYx/fhGtWLY6Yturq62EHBxcKGVlBmGBBReUt7uHKPlTLbO1tmyEmtvfHwARdiPFERiVWR6E4eECzb6gtFtkdurnHJTtaJPt4XCYQE2hyxEU7rF2BHYoCYODVcYUdCpEj+8PQuotpnrjpJzVZO3OMnrpawDUvdRe8EiPcPcQsNsR2KGcCPrWLizkwi1btgyS3DLF2167EQ73let9AT+wSNKcQg45FtFfN1S30xHYoazJDAaoL/ykQqSm0NwHwWdrc7ld5XPc2XjBZYOk7eu2rOt3BHYoc3hxwCsimvHRqT1FWlsfy2TKqeWOKHjJQKThnFgO5fcKaUXhV9u1mtKcSHagwMJ7pekbnljE/LLBEdhhKrCira2tIDMxWF29DsAznDoX9CMo3wka8wEci0LnK8vHHYEdyu0UAoV4V1fXkkKub29v3w7hfzEFnmhJMqZ8BK4KBk8wYIMKShfVYM7oMUdghylIdWSdcrmji1CDP5si7btj2NrHyphB9pZCjifniAe6w/f9lCOwwxT5h8yqgokUMvfI6plye8sJPJLJZMry3sOXLFkg4o1FTC9/6e7u3u0I7DBVOLXQkq3JZHKrqJ+UO6BDxH2Flv6ZKHKh0FsM2Viov87I3AsXSukwZetg4ojebduOKiJD42ZJA2WMfx4KAPeU413Nzc1VAi8v4kjWrVna+x2BHaYyoCMMBs4s9Ppkd/djEH5UDi2cP/Z07cZU6omyTBbZ7Jkkjy9E+460n79Np9PPOAI7TLUmPqt+Zf2sggd6jp+VVW+ZSprcMXJgAia9fjeF64qxXgR7O1w2kkMFmNErZj1b9bpC7+nc1Nku2C9MphYmCSu7bVj+neXoh6H+/vfTmCML1756fHc2+wdHYIeKiIuWxWV7kmsKQPXs2V+S7IOTbEr/qKura9Okr30971gI1xQTaCbyls2bNw84AjtUihZ+bUss9upC71m/fv1zCgT+r6S+ySCxpOeM9PVJN50Xtc624k0sMLUy77zKBIfCP3AjxxG4krRwyFpdXYwWTiaTD1noSqG0MdIkIeiHiUxm/aSbzjUDnzOGryy4BjQJGd7Uvrl9uxs1jsAVpYUBnNHc2Pi6Yu7rTKdvlcVnS6mFJfXQ9z832W1uikSvouHlRZFXdmPO2m+5EeMIXIlaOCiaTzQ0NNQUc9/KTOojsvabpSBxPjzxSx3d3YnJJW/s3SA+U3SClXh9JpPpcaPFEbgy18LGnBhm4D3F3Lca8Dsy6ffJ6hsTIXFewz1mgsEvTSp5o9FLQX0NQLA4R59+3RDzfuhGiiNwJbMYNPxIi+etKPLObEcm9V7JfhzjzNuVNExrPphIJCYrcZ9NXuxaCF8DECpuYtEOKHD1mjVrXKlZR+CKLjcLkvMt+FXP86qLDEUMSwyOJ26ZJGD1pURX532YpBzfpmj0v0h8CkCg+FMmdV1HV8cTboQ4Ah8k20o8NSB9pNB7YrHY0crmfmkMryvGNN0TtGHtmrrc8Mcnoz0tDdHXVAeC9xG8uNg1L0lA+F6yK32zGxkvRNB1QSWT2FzTFI2u60ilfnSg6+Lx+Fzj+5fL6mqS88dDEAlpWv/da0scGOF53mEB8iorvJdkzfhk09+G/Ny/ArBuVDgC46DzSlt9Ix6JdyczyT+P/duiRYtmz6mtPYu+/SBojoKE8Wk39ZG4MFFCr3NrQ8P84WDwHRKuIBgXxiebrM0EDd/R0d29w40GR+BCY2whoYK80qyD/B80NTb+Y0dX1xNNS5oaFfbPpPguAi8DgfHWupPUA+hdHan0mlLIG18ab0HInjsoXGjAZo5Ttrzm3Q7o/A2p9AY3Mh2BCxzP9nqAZ5A8QRXC4rwp7Ym4M+556wR/lQEXTYS4Y7aMHqLUXl9fP2s8ccWtra3hXH9/3BdPJvlGwbYRnDtR2SQ9LZkLk5nUA25YFlDxd7qioaGhpioQeJB88SyX/GD+eEc6/R/LPS+aA35Mmooh8V7rYGLEOABZhkB2QHqcxCMgk9bnJoPcDoVCu8yQsbbKmqDvz/Kl+URgiTWKQTqawlEgW0jOKpVs+f3eH3ZkUm939HQEfkkC59PmvppMp98/6iiJRCL1IfI20ryukkg82ZPD2CqUkrIkc2P+L0AyxH2OOZ2M/skr8G/mqA+k0+lBR1O4baQXCdq/w4RCV431cmYymc1VtQNvs9ItU3ygWNnM9LE/I13DMIBZoz8kqwCY/Vw7KUev0vCyEMx3m5ubD3E0dQQ+0PbJvcGqqksTicTQC9P1tj2XTKcukdUVAnbNBCJXXHIHcY6yuZ8ub2xc4nrEEXhfL+eDDAUu2LBhw4se2NWRSX3FQKfL2r86Ek9JQMtrcybw83g83uJ6xBF4dH9xQ1b2/EQisa2QexLp9P9W7R44bcRL7bTxFJB4JXx7d1MkstL1yAwmcF7zbjLEeZlMJlnMveu3bXuuI53+KKE2SXcC8CuNyCSf9zOdSGzIZhjzi1gkcpqj7QwkcF7z9gH6p43p9LjP+Umk0w93pFNnG/ENsrq7Eog8SlhJ7RZ6v6BzrfTA/jzMB7UmBusNzZ3Nsdg5jrojCEznxh1yyCGhoDGXkFwsabeIdybT6ZIUKd/R15vs6eu9feG8uj9KCAFoJFlTLsKM0bIWwl9BfCIre2UqnV7T09v7xNHHvOy7fT27HhRQyxHZwtOEzFUQ3jyvbu6zPX19D8HtA2Na7wOHTXCtMTxc1r+0I5O5ZbLe1dzY2OQb82YjvBXk8aPBDSULcBhh7djnbRR4jwxWRyKRv7xYnmy8IX4kjD2T1JslHG2MCU/mPm4ZlfJHk5nUp8p17IsjcJlRX18/a1Y4/LDEHyQzqU+Uq09bPO9w3/I1MDyFsscIiBpjqiZYL2sTgKcA/Q+APwSrq9e+lAd9X6xcuTLUt337kQDarLCK5FGSGo0xoYNz8BLW2q8NZIeunqklZqc1gZcvWDDHnz377EQ6/Z2pmqWPPvTQ2t3V1REfOBzAcgpRkEshLRI5h1AIYkiETyErYDeJHQI2Q8gYqgPAet+Yzs7Ozi2llC0ej8+V5BlphSxaQEQhLCW1UGItiBBV4fHyRBDQd6pqa69fv379sCOwQ9nQ1tYWbG9vD9fU1ISqd+3ysWjR8Pr167OVYBKuXLkytGnTplBNTU3Fa+dgMBhqb2/vwThLCTk4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4YLLORmIsFltMcpGxdoGkeQLqBMzKX2iNzHYade3O5TZ2d3fvmAyBlsViJ/g+Xg4AVmjv7Oq8rxwd4XleHcnlAcCTtEAAIfXJmC5J7el0+plyyNEUaToJsMcCgA1gXWdn5/3jek5j4xFgcBUAiLYzmU7fXQ7524Dg09HoqXNTqT+sBbJl+nbVRubVnZnO3wOwmOCZUH19fQYAEolEdrzPa4lE4mLgDf7ExMG+h3lbst8Eg3ckEokhAHtPnjsqEqkb8HUPDZZLqCHNC08+I2AFGzaBTU1e9I9WvK0z0/nbUn4MK73VBMy1AADf/hTAZBKY8UjkVJLvgHAKgKUkA3sOwmb+aE9ha9zz/iKZ71vaX6bT6cHJk8ieawyvGOkM/5sAxkVgS64KBvhVALAW9wIoC4EzsdhxxuqnvZHI6chkHiiTIqojdXtTJPK5jkzmxok8qHfbs18mcRoARKPRf0mlUveO5zlZ6fhQgDcFZEqrbaUdw8PDPwcwBAB7np7N5YygRQBqXuJkeGOMaSB5gaF+0+RFV3ueF0XpTm3OSRo9E3fSjouMNcROaIpEf0mae0lzIY2JkAzsp72gMYsNzVsCBqtD5O9jkchpmLxTq7Oj7dcENBhJvxz9+ML5B+8OGFMLmEvK9c5AIGAp+KD5VFNj9M0TUiCwURrTQmNaaO1clOGU8jHfqWgE92H4nuMZZfVrkGsh9VlqgGTQWBwm6niAr8qfQG9Inh2Ujo43xM9KdicfPxjWDfFo9ApKnyQ5Z0x7U6Lup7gOBlsFEBaLQR1F4TU0xsv30isNza/ikeiNyUzqYwBybiW2x5SNEjrbCgB0Zkskcv3GTCZZjneL8A0ZltG3WjwvszGdfmScE19uDJnGbf8yGHxEsv8m++LPEPEeAs35MXgXgAcOPLmAoHaFw+GB/RJ47LW+j4+nnu786/7+2Ox5x0q4juRZkkCaZQjY25ctW3Zqe3v79goeYybuxW4wwFXKH8ErqydlcEMO9ueZdKZnfze1NjTMHzI8i8I1IJsBhI3htXHPO7S6tva9M/Fg6f1qQvGdNJwnCTRmrpW9CMBHyyaABJKLfeH7jY2Np3d1dW2aqr7o7OxsB/C5l/RVeLHXkXkCy7+7I5O5pagBfcA/GHPAg50T6fTDHenUuVa4kSQkwZBH+UNDV1e05o1ErzPEVSOTDmFlvxvIDr0mmUrdlsnsn7wAsL67e0dHKvUt3/DVVvZHe9ts/nmov/9zjrqjTkBc+HxC4Z0NDQ3zyylHfiweUUVza319/azK7zkFxmj/cNEaaQJv9hvTnR+W7O9GyCBAuDAejy+uTPLG/5HER0bJK6uvJV+eflf75s3bi5hVt8xbuPAdsrp1lMSkuaIpGj13phPYAG8jGc+bnzavhb0qEzy77JSQAGNePysc/s99dlqmY7+PH2uAnID/VP6r0ZhDmbWvqDjyxuNzAft5kqH8ZHMfw8ErsXrvmr9QrF27Nls7tPsKSX/Oe6sJ4TPLltUvnKnkbW1tDRvh0vyv/YA+LSmXd6xc2tzcXFVGcewIhwXSvCceiV7tCPxiXrDh4QcBPDO69UKj1oprpe9fbAxXSIKVdsI3HxzdRxsP1m3Z0m98XilpIK/RY7nBqotnKoGHdg6cAvKEEatZ/zPk+58m+WjeLjzOZu1ryyLIiFXUA+jze0mM65sjkbMcgQ9E4M2bd0p4Zu+yB/MrqYEr61fOAnjJni0h6I5kd/KxiT53Y3fngwLuGrNnfOHBseaaBJPV6HKSBhKM9F/d3d27IX47v7NBwl5eLlOWQDAHfBHgjflvExbNN2Ox2AmOwPvBcHMzieftVu+upAb2hre/nMCK/F5bFtJtpVtr2e9IGlnvAa3V1dUrZxp5W6LRl9Hw9LwT+MlZQ3V3A4CGuNpKm/Ka8bSmSOTYskwmAKtttalbOP86yP6cJEguMBbfi8fjEUfgfZDNZucJXILRvTNjuipKO5BtHAEgJYesfbhUzw6Eww9CyOQHCSmdNOO0r3AJwZo8eW5bt2VdPwAktyS3QvhRXitWA7y0XDJlQ9ng2rVrszYQuMRaPZK3rpfTt98++tBDax2Bnx8J8goSiwTAyubg+3+vpAbS4mVjNs3XdXd3l8xCSCQSOwU8teddwlEzSvs2NCy1wLl5t/Ozxg/+4PnuJHOrpIG8Fj6n3BowmUxupfwLlLcESJ7aX1XzlXxYsSNwa2trGMAH8hoIENbWLVr0WKU07pxzEBBw2Jj10WREBSXHaKOlM4nAvgleYMiFI5OX7kw8neh+Xsd0Jx+XcG+ePPPp++8ot4wdXV1PwMe7hJGJhIYXN3neh2Y8gdva2oKDu/pvJM1rRkPPKP7n2rVrs5XSuAcf9EKkZo/5r76Sa3iDnWOcoHNmCnmXL1gwh9C7RpIl7LC1Zv8RRNTNo9uMAi4e2dIrM4m7U7+RdFU+6BgA/yPueedPawJLOlB4oGnyvFd2p9I/MwHzvj2BEbK3dXSlflKJy7Sx8WXle9f0Rnb27DfRmGX5iWtNZ3fn2v0OllDo9wIeBgBD0wRr3zoV8ibT6a9b4YsY8UwHCd7UFIkc9D6LA8VCGxp9uMnzHiXQa8nd8FUDMgLiREnHG8NwPvYUEFYHq6vfN9FczFIjnU4PN3nRXWMmpXmT4MWZj9GtJKh3hvA3SOCyvSmg5uYDfftEIjEU87z/AnhcPsziPStXrrx9Kiw1Ew5eq+FcjIZnApgnmO9FIpHTMplM57TTwMbwrYbmY6T5ogG/EQiYLwYMP2DIk4wxYY6om61W9sPh2poLNmzYsKsC22cFjg1obyq9ymV8zL9TM4G9TZ73aoAnjSSD2HXzF83/75cIjbpd1mby2vrEHdt2tE2F3IlEYihQHb7USn/Pr8vjQfK25ubmQ6abBh6JJyWfZxvm91J3EXzSAr8Mwn6/vcJnL8I+Aphz8r+8bPny5XNKNdksq69fmAOOgEY8ZAaqHA88qUncOrrMmD2503/ZsWPHimbPCxzY2WV8WfsggQhJY6DLAPx2Krqlvb19e4vnXWCF+0guNTQnK5u96RzgotUoPrS2UglsZfVBBNApqQYAjIwPartPdEajXveaNWsOijxY2cCfYKwPIEDA84eHX4FxVvlobm6usrncZSYYvD2RSGzzw+FXG7JeEmAxiFDwTyUQeXDv5MOaCbCsZnQClliyb9XitaywyL5x1HEp4CL69qIXWzvRt/ldtj1zyhnxhviRU5U/vjGdfjLWGLvYGN1FspY0F/zd85JIpz92sPkxXkQDmweSqc4HD7C2xMGz1eE/FASeIM3RAIy19pLxELi1tTU82N//+YAJvM9ms2cu97yLssBFzIdoCvqfjo6Op0og8tYxVtC4900pREeDFwltLVl/KvtuY1g76rwkWcUivHv5+2Yh4F8C4P1TNS46uzrva4pErxT0jXzE53VxL74B8IenBYHHk5tYiUin04NNkci3QHwlP3jeFIvFTi62WNzQwMAZAZr3WWtBmractWsAHCrklxoWX0UJTDAabMiHZgJka0NDw/xxFBA0YN5pNLI2f6IUfRmLxQ6l1fl5Ig5J+AKpHZJYkEkvLgXxfkgGwHnLGxtv2DCFSfcdmdTNTZ7XRJprJAUoexOAPiHvnD2YCTydwHD4uzabu9yQrQCqjdUXPc87LZ1OF+w1rurv/91QTe0XafiB/EQQGU2QkOwvGrqiv+rAxH1YIWvXDdNsB7DQkEvCgcDpAO5Accn1R0M4QRAgZA11fyn6MWDt+aCpz/fqH5KZ1HXFO8CiJ4M8nuDiHPl2ADdO5dioqq39yFD/QBPJswTVAazDTAqlPBiQSCR2ArpqtGAcyZVB8dbWRYtmF/qM9du2PdeRSV0p4foRk3lsTgN/tQal8Qk8lclsJvCbvbnGvGbB8uVziirHBP47DatHnqEHEun0hKPj6uvrZ1nh3WMDNMZZu+qWMWb1P7cuap09lWNj/fr1w4HhocskrT1YtO6MIzAAJNPpX0v4xJ5KGoZnDs2qvSsajS5H4YUBjgSen7AgiSQ+G/e8t5dKVuvzy1YakgRjeGzd4OBXCkxVNM2R6PWjtcokWRE3oASF92pDoX8wxhyRb/Pjw75/z3ies3to6E4r242Rth0+WNX/xqkeG+2bN28PQBdA6jrYSDxjCAwAyUzqU9bqM3vL4fA0I9zf5HmfiMfjLQfIWWUsFlsWj0Q/Sd+uITmanL5b0i6SAFFH8LZmL/bekjhYujv/RujzY8r2XFgbqvpVc2P09EP3k03T3NxcFY/HX90c8X4Kw+tGHUyAvpJMp39dinEimsv3esd163iTQjZv3rydwA/3bFEGcFklJBe0p9NPWdmLJPVPCyfWNIWSmdS1zZ7XDfDTAOYachHAjyjn/2uT5z0C8XFQ2/L23mJQR8q3xxhjZo/RuhuN+N6sxTCp2w251I4Ucu4r4drs+qGBgaUkL85bDKsktc2uqm6f7UUfh7BFhAAtVDZ3BIEVMCawZ11udWuO+FBp6olFXgnh5Hyh+y0h6Y6JPC8HfDsovRdALcFXtUSjr9qYSv0JUz7BZ37fFIn9K6hvHizKbaYReLSq5tei0eifA9K/C3iTIauMMXMAnEzi5LwPGCNRotyjLCQ9K+E7PnVjOpN6Jl9i901W+A5kb0lkMj8o5drsHOCStZHoBhJXA1jAkX2b5QCWjwSOjMi3j0m/WRY3JLtSXylZaCv5HpKh/Lr1J09lMpsxsZ2BJ+Ne9B5DngUgaK0uB/CnCRSxI4GqvPlbba3l+D3Tnbc0RaNNJD90MBTEC+7zoUL5TjAW4tQkiCtgDEejSSZtgkmlUo8COCcWi51gLf6PgU4VEBUwj/lO8K3NktwOYD2hXwWBuzZk0ql9S+x6nteWzmRKHge9GvCRSd3QEoms9mXeDuAf8jWE55MM5KPjfAA9AtoN8XNkA7cnN3V0lbBc7AqCZ3O0P6BbS7LOJ242wFn5Olpnxhsajkx2dz8+zmLsg5R+aa1dAGAgGAwOTES2ulTqoz1e9IjRSWuSK04EOTrebfHnsOwh6UogtDMaPQ5AVT787dFkMtmHKajuH85v0UDatjGdfrIc721rawum0+mlzHFxMKianE8Fjd3lBwKbksnk1gqZcE1LQ0O9NeYwY0ztSL0+fyBQXb1548aNmyYjiigejy+m77ca0uZy3N3Z3flQKd7TBgS7Pe8EQ4asZKwxT3Z2dm6pFM3W3Nx8SHBgIPTUpk3PTuZ7YrHY0UGpDgCM7yemcl/cwcGhzPj//gxaNb6L+NMAAAAASUVORK5CYII=">
+<h1>A few questions for Peter</h1>
+<p class="h1zh">请Peter先生拨冗回答以下问题</p>
+<p class="intro">Your answers help us shape the branding project and prepare the EDGE grant application. About 15 minutes. Answer in English or Chinese, and skip anything you’re unsure of.
+<span>您的回答将帮助我们完善品牌建设项目，并准备EDGE津贴申请。约需15分钟。可用中文或英文作答，不确定的问题可先跳过。</span></p>
+<div class="prog"><span id="progTxt">0 of 16 answered</span><div class="bar"><i id="progBar"></i></div></div>
+</div></header>
+
+<main class="wrap" id="form">
+<div class="tip" style="margin-left:max(5vw,16px);margin-right:max(5vw,16px)">
+<b>Prefer to speak?</b> Tap the microphone beside an answer box and talk. Your words turn into text you can edit. Tap again to stop.
+<span>想用语音作答？点击答题框旁的麦克风即可说话，系统会自动转成文字，可再修改。再点一次即停止。</span>
+<div class="chips" id="langs" role="group" aria-label="Voice language · 语音语言" style="margin-top:12px">
+<button type="button" class="chip" data-lang="zh-CN" aria-pressed="true">中文（普通话）</button>
+<button type="button" class="chip" data-lang="en-SG" aria-pressed="false">English</button></div>
+<span id="nomic" style="display:none;margin-top:10px">Voice typing isn’t available in this browser. Use the microphone on your phone keyboard instead, or open this page in Chrome or Safari. · 此浏览器不支持语音输入，请改用手机键盘上的麦克风，或使用Chrome／Safari打开。</span></div>
+
+<section class="part">
+<p class="ptag">PART 1 OF 3 · 第一部分</p>
+<h2>Branding proposal</h2><p class="h2zh">品牌建设提案</p>
+<div class="q"><span class="n">1</span><div><label for="a1">Is there a timeline in mind? What do you hope to achieve by a certain date?<span class="zh">您是否有预期的时间表？希望在什么时间前达成哪些目标？</span></label><div class="field"><textarea id="a1" data-k="a1"></textarea></div></div></div>
+<div class="q"><span class="n">2</span><div><label for="a2">Any feedback on the scope and deliverables, or anything else you’d like the branding to achieve?<span class="zh">对工作范围与交付内容有何意见？或希望品牌建设另外达成哪些目标？</span></label><div class="field"><textarea id="a2" data-k="a2"></textarea></div></div></div>
+<div class="q"><span class="n">3</span><div><span class="lab" id="a3l">For the grant: which overseas market should come first? An overseas market qualifies for up to 70% support; focusing on Singapore only may reduce it.<span class="zh">津贴申请：首个海外市场是哪个？确定海外市场可争取最高70%津贴；仅专注新加坡则津贴支持可能减少。</span></span>
+<div class="chips" role="group" aria-labelledby="a3l" id="chips"></div>
+<div class="field"><textarea id="a3" data-k="a3" placeholder="Anything to add · 补充说明" aria-labelledby="a3l"></textarea></div></div></div>
+</section>
+
+<section class="part">
+<p class="ptag">PART 2 OF 3 · 第二部分</p>
+<h2>Business overview</h2><p class="h2zh">企业概况</p>
+<div class="q"><span class="n">4</span><div><label for="b1">Group / company name<span class="zh">集团／公司名称</span></label><input type="text" id="b1" data-k="b1"></div></div>
+<div class="q"><span class="n">5</span><div><label for="b2">Year established<span class="zh">成立年份</span></label><input type="text" id="b2" data-k="b2" inputmode="numeric"></div></div>
+<div class="q"><span class="n">6</span><div><label for="b3">Core business<span class="zh">核心业务</span></label><input type="text" id="b3" data-k="b3" value="Co-living room leasing in Singapore · 新加坡共居房间租赁"></div></div>
+<div class="q"><span class="n">7</span><div><label for="b4">Also part of the group<span class="zh">集团旗下另有</span></label><input type="text" id="b4" data-k="b4" value="Mattress factory, Eunos · 床垫工厂（友诺士）"></div></div>
+<div class="q"><span class="n">8</span><div><label for="b5">Target customers<span class="zh">目标客户</span></label><div class="field"><textarea id="b5" data-k="b5"></textarea></div></div></div>
+<div class="q"><span class="n">9</span><div><label for="b6">Companies in the group, and what each does<span class="zh">集团旗下各公司及其业务</span></label><div class="field"><textarea id="b6" data-k="b6"></textarea></div></div></div>
+<div class="q"><span class="n">10</span><div><span class="lab">Group revenue, last 3 financial years (S$)<span class="zh">过去3个财年集团营收（新元）</span></span>
+<div class="fy"><label><small>Latest FY · 最近财年</small><input type="text" data-k="rev1" inputmode="decimal"></label><label><small>Previous FY · 上一财年</small><input type="text" data-k="rev2" inputmode="decimal"></label><label><small>2 years ago · 两年前</small><input type="text" data-k="rev3" inputmode="decimal"></label></div></div></div>
+<div class="q"><span class="n">11</span><div><span class="lab">Net profit, last 3 financial years (S$)<span class="zh">过去3个财年净利润（新元）</span></span>
+<div class="fy"><label><small>Latest FY · 最近财年</small><input type="text" data-k="pro1" inputmode="decimal"></label><label><small>Previous FY · 上一财年</small><input type="text" data-k="pro2" inputmode="decimal"></label><label><small>2 years ago · 两年前</small><input type="text" data-k="pro3" inputmode="decimal"></label></div></div></div>
+<div class="q"><span class="n">12</span><div><label for="b9">Key milestones<span class="zh">重要里程碑</span></label><div class="field"><textarea id="b9" data-k="b9"></textarea></div></div></div>
+</section>
+
+<section class="part">
+<p class="ptag">PART 3 OF 3 · 第三部分</p>
+<h2>Business plan for the grant</h2><p class="h2zh">津贴申请所需的业务计划</p>
+<div class="q"><span class="n">13</span><div><label for="c1">Key personnel and corporate structure: who runs and owns which company<span class="zh">核心管理人员与公司架构：各公司的负责人及持股关系</span></label><div class="field"><textarea id="c1" data-k="c1"></textarea></div></div></div>
+<div class="q"><span class="n">14</span><div><label for="c2">Key strengths today: customer base, network, past experience<span class="zh">公司目前的核心优势：客户群、人脉网络、过往经验等</span></label><div class="field"><textarea id="c2" data-k="c2"></textarea></div></div></div>
+<div class="q"><span class="n">15</span><div><label for="c3">Anything else that shows Enterprise Singapore strong growth potential<span class="zh">其他能向新加坡企业发展局展示高增长潜力的资料</span></label><div class="field"><textarea id="c3" data-k="c3"></textarea></div></div></div>
+<div class="q"><span class="n">16</span><div><label for="c4">Other business ideas or developments to add to the 3–5 year roadmap<span class="zh">其他希望纳入3–5年路线图的业务构想或发展计划</span></label><p class="hint">This helps Enterprise Singapore suggest other grants you can tap in future. · 有助于企业发展局推荐日后可申请的其他津贴。</p><div class="field"><textarea id="c4" data-k="c4"></textarea></div></div></div>
+
+<div class="done" id="done">
+<h2 style="font-size:24px">Thank you · 谢谢</h2>
+<p id="doneMsg"></p>
+<button class="btn" type="button" id="copy2">Copy my answers · 复制我的回答</button>
+<textarea class="copybox" id="copybox" readonly aria-label="Your answers"></textarea>
+</div>
+</section>
+</main>
+<p class="foot wrap">Prepared by Piquant Ideas Pte Ltd for Peter. Confidential. · Piquant Ideas Pte Ltd 为Peter先生准备，内容保密。</p>
+
+<div class="dock"><div class="wrap">
+<span class="status" id="status">Answers are kept on this device as you type. Tap Submit to send them to Piquant. · 回答会自动保存在此设备上，点击提交即发送给Piquant。</span>
+<button class="btn" type="button" id="copy">Copy answers · 复制</button>
+<button class="btn go" type="button" id="submit">Submit · 提交</button>
+</div></div>
+
+<script>
+{
+const SAVE_URL = ""; // Google Apps Script web app URL (ends in /exec). Empty: answers stay on the device and can be copied.
+const MARKETS=[["Thailand","泰国"],["Indonesia","印尼"],["Philippines","菲律宾"],["Vietnam","越南"],["Cambodia","柬埔寨"],["Malaysia","马来西亚"],["Not sure yet","尚未确定"],["Singapore only","仅新加坡"]];
+const LABELS={a1:"1. Timeline / 时间表",a2:"2. Feedback on scope / 对工作范围的意见",a3m:"3. First overseas market / 首个海外市场",a3:"3. Notes / 补充说明",b1:"4. Group / company name / 集团名称",b2:"5. Year established / 成立年份",b3:"6. Core business / 核心业务",b4:"7. Also part of the group / 集团旗下另有",b5:"8. Target customers / 目标客户",b6:"9. Companies in the group / 集团旗下各公司",rev:"10. Group revenue, last 3 FYs / 过去3个财年营收",pro:"11. Net profit, last 3 FYs / 过去3个财年净利润",b9:"12. Key milestones / 重要里程碑",c1:"13. Key personnel & structure / 核心人员与架构",c2:"14. Key strengths / 核心优势",c3:"15. Growth potential / 增长潜力",c4:"16. Other ideas for the roadmap / 其他业务构想"};
+const QKEYS=["a1","a2","a3m","b1","b2","b3","b4","b5","b6","rev","pro","b9","c1","c2","c3","c4"];
+const $=id=>document.getElementById(id);
+const LS="piquant-peter-form";
+let state={id:"",answers:{},markets:[],status:"draft",updatedAt:0,lang:"zh-CN"};
+let sending=false;
+
+$("chips").innerHTML=MARKETS.map(([en,zh],i)=>`<button type="button" class="chip" aria-pressed="false" data-i="${i}">${en} · ${zh}</button>`).join("");
+const inputs=[...document.querySelectorAll("[data-k]")];
+inputs.forEach(el=>{ if(el.value) state.answers[el.dataset.k]=el.value; });
+
+function newId(){const a=new Uint8Array(12);crypto.getRandomValues(a);return Array.from(a,b=>b.toString(16).padStart(2,"0")).join("");}
+function load(){try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s&&s.answers)apply(s);}catch(e){}if(!state.id)state.id=newId();}
+function apply(s){state={...state,...s,answers:{...state.answers,...s.answers},markets:s.markets||[]};
+ inputs.forEach(el=>{const v=state.answers[el.dataset.k];if(typeof v==="string")el.value=v;});
+ document.querySelectorAll("#chips .chip").forEach(b=>b.setAttribute("aria-pressed",state.markets.includes(MARKETS[b.dataset.i][0])?"true":"false"));
+ progress();}
+function answered(k){const a=state.answers;
+ if(k==="a3m")return state.markets.length>0||!!(a.a3||"").trim();
+ if(k==="rev")return ["rev1","rev2","rev3"].some(x=>(a[x]||"").trim());
+ if(k==="pro")return ["pro1","pro2","pro3"].some(x=>(a[x]||"").trim());
+ return !!(a[k]||"").trim();}
+function progress(){const n=QKEYS.filter(answered).length;$("progTxt").textContent=`${n} of 16 answered · 已答 ${n}/16`;$("progBar").style.width=(n/16*100)+"%";}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){}}
+function changed(){state.updatedAt=Date.now();saveLocal();progress();
+ if(state.status==="submitted")setStatus("You’ve changed an answer. Tap Submit again to send the update. · 您修改了回答，请再次点击提交以更新。");}
+function setStatus(h){$("status").innerHTML=h;}
+
+inputs.forEach(el=>el.addEventListener("input",()=>{state.answers[el.dataset.k]=el.value;changed();}));
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const m=MARKETS[b.dataset.i][0];
+ const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on?"true":"false");
+ state.markets=on?[...state.markets,m]:state.markets.filter(x=>x!==m);changed();});
+
+function compile(a,markets){const L=[];const add=(k,v)=>{if((v||"").trim())L.push(LABELS[k]+"\n"+v.trim()+"\n");};
+ add("a1",a.a1);add("a2",a.a2);if(markets&&markets.length)L.push(LABELS.a3m+"\n"+markets.join(", ")+"\n");add("a3",a.a3);
+ ["b1","b2","b3","b4","b5","b6"].forEach(k=>add(k,a[k]));
+ const fy=p=>["Latest FY","Previous FY","2 years ago"].map((t,i)=>(a[p+(i+1)]||"").trim()?`${t}: S$ ${a[p+(i+1)].trim()}`:"").filter(Boolean).join("\n");
+ add("rev",fy("rev"));add("pro",fy("pro"));["b9","c1","c2","c3","c4"].forEach(k=>add(k,a[k]));
+ return "Answers for Piquant · 给Piquant的回答\n\n"+(L.join("\n")||"(No answers yet)");}
+async function copyAll(){const t=compile(state.answers,state.markets);
+ try{await navigator.clipboard.writeText(t);setStatus("<b>Copied.</b> Paste it into WhatsApp or email to Celestine. · 已复制，请粘贴到WhatsApp或电邮发给Celestine。");}
+ catch(e){const box=$("copybox");box.value=t;box.style.display="block";$("done").classList.add("show");box.focus();box.select();setStatus("Select the text below and copy it. · 请选取下方文字并复制。");}}
+$("copy").addEventListener("click",copyAll);$("copy2").addEventListener("click",copyAll);
+
+function showDone(sent){const d=$("done");d.classList.add("show");
+ $("doneMsg").textContent=sent?"Your answers have been sent to Piquant. You can still change them here and tap Submit again to update. · 您的回答已发送给Piquant。如需修改，可在此更改后再次点击提交。":"We couldn’t send your answers just now. Please tap Copy and send them to Celestine by WhatsApp or email (celestine@piquantideas.com). · 暂时无法发送，请点击复制，并通过WhatsApp或电邮（celestine@piquantideas.com）发送给Celestine。";
+ d.scrollIntoView({behavior:"smooth",block:"center"});}
+$("submit").addEventListener("click",()=>{if(sending)return;
+ if(!SAVE_URL){showDone(false);return;}
+ sending=true;$("submit").disabled=true;setStatus("Sending… · 发送中…");
+ const rec={id:state.id,status:"submitted",answers:state.answers,markets:state.markets};
+ fetch(SAVE_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(rec)})
+ .then(()=>{state.status="submitted";state.submittedAt=Date.now();saveLocal();setStatus("<b>Sent to Piquant.</b> Thank you. · 已发送给Piquant，谢谢。");showDone(true);})
+ .catch(()=>{setStatus("Not sent. Please tap Copy and send your answers to Celestine. · 未能发送，请复制并发送给Celestine。");showDone(false);})
+ .finally(()=>{sending=false;$("submit").disabled=false;});});
+
+load();progress();saveLocal();
+
+/* Voice typing: the browser's own speech recognition (Chrome, Edge, Safari). */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+document.querySelectorAll("#langs .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===state.lang?"true":"false"));
+$("langs").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;state.lang=b.dataset.lang;saveLocal();
+ document.querySelectorAll("#langs .chip").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));if(rec)stopRec();});
+let rec=null,target=null,btn=null,base="";
+function stopRec(){try{rec&&rec.stop();}catch(e){}}
+if(!SR){$("langs").style.display="none";$("nomic").style.display="block";}
+else document.querySelectorAll(".field").forEach(f=>{const ta=f.querySelector("textarea");if(!ta)return;f.classList.add("hasmic");
+ const b=document.createElement("button");b.type="button";b.className="mic";b.setAttribute("aria-label","Speak your answer · 语音输入");
+ b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+ const im=document.createElement("div");im.className="interim";im.setAttribute("aria-live","polite");f.after(im);ta._im=im;
+ b.addEventListener("click",()=>{if(btn===b){stopRec();return;}if(rec)stopRec();start(ta,b);});
+ f.appendChild(b);});
+function start(ta,b){rec=new SR();rec.lang=state.lang;rec.continuous=true;rec.interimResults=true;
+ target=ta;btn=b;base=ta.value?ta.value.replace(/\s*$/,state.lang==="zh-CN"?"":" "):"";
+ b.classList.add("on");ta._im.textContent=state.lang==="zh-CN"?"正在聆听…":"Listening…";
+ rec.onresult=ev=>{let fin="",tmp="";for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];if(r.isFinal)fin+=r[0].transcript;else tmp+=r[0].transcript;}
+  if(fin){base+=fin+(state.lang==="zh-CN"?"":" ");ta.value=base;state.answers[ta.dataset.k]=ta.value;changed();}
+  ta._im.textContent=tmp;};
+ rec.onerror=ev=>{if(ev.error==="not-allowed"||ev.error==="service-not-allowed")ta._im.textContent="Microphone blocked. Allow it in your browser settings, or use your phone keyboard’s mic. · 麦克风被拦截，请在浏览器设置中允许，或改用手机键盘的麦克风。";};
+ rec.onend=()=>{b.classList.remove("on");if(ta._im.textContent==="正在聆听…"||ta._im.textContent==="Listening…")ta._im.textContent="";if(rec&&btn===b){rec=null;btn=null;target=null;}};
+ try{rec.start();}catch(e){b.classList.remove("on");}}
+}
+
+</script>
+</body>
+</html>
